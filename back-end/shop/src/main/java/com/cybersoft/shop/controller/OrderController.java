@@ -12,6 +12,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/orders")
 public class OrderController {
@@ -148,6 +150,18 @@ public class OrderController {
         return ResponseEntity.ok(
                 ResponseObject.builder()
                         .message("Order cancelled")
+                        .status(HttpStatus.OK.value())
+                        .data(data)
+                        .build()
+        );
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<?> getAllOrders() {
+        List<OrderResponse> data = orderService.getAllOrders();
+        return ResponseEntity.ok(
+                ResponseObject.builder()
+                        .message("Get all orders successfully")
                         .status(HttpStatus.OK.value())
                         .data(data)
                         .build()

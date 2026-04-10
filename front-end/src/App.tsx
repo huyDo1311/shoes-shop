@@ -2,9 +2,9 @@ import { useState, useContext } from 'react';
 import { createBrowserRouter, RouterProvider, Navigate, Outlet } from 'react-router-dom';
 import LayoutDefault from '@/layout/LayoutDefault'
 import Home from '@/page/Home'
-import SinnIn from '@/page/SignIn'
 import SignIn from '@/page/SignIn'
 import SignUp from '@/page/SignUp'
+import VerifyEmail from '@/page/VerifyEmail'
 import AuthLayout from '@/layout/AuthLayout';
 import { adminNavbar, userNavbar } from "./data";
 import Product from '@/page/Product';
@@ -13,13 +13,20 @@ import ProductDetails from '@/page/ProductDetails';
 import UserCart from '@/page/UserCart';
 import Checkout from '@/page/Checkout';
 import PaymentCallback from '@/page/PaymentCallback';
+import ManageCategory from '@/page/ManageCategory';
+import ManageBrand from '@/page/ManageBrand';
+import ManageUser from '@/page/ManageUser';
+import ManageOrder from '@/page/ManageOrder';
 import ManageProduct from '@/page/ManageProduct';
 import CreateProduct from '@/page/CreateProduct';
 import UpdateProduct from '@/page/UpdateProduct';
 import ProductVariant from '@/page/ProductVariant';
-import CreateProductVariant from '@/components/shared/CreateProductVariant';
 import CreateProductVariantPage from '@/components/shared/CreateProductVariantPage';
-// import UserProfile from '@/page/UserProfile';
+import HistoryPurchase from '@/page/Order';
+import UserProfile from '@/page/UserProfile';
+import UpdateAvatar from '@/page/UpdateAvatar';
+import About from '@/page/About';
+import Contact from '@/page/Contact';
 
 
 function App() {
@@ -33,12 +40,24 @@ function App() {
           element: <Home />
         },
         {
+          path: "/about",
+          element: <About />,
+        },
+        {
+          path: "/contact",
+          element: <Contact />,
+        },
+        {
           path: "/sign-in",
           element: <SignIn />,
         },
         {
           path: "/sign-up",
           element: <SignUp />,
+        },
+        {
+          path: "/verify-email",
+          element: <VerifyEmail />,
         },
         {
           path: "/product",
@@ -59,6 +78,10 @@ function App() {
         {
           path: "/payment/payment-callback",
           element: <PaymentCallback />,
+        },
+        {
+          path: "/orders",
+          element: <HistoryPurchase />,
         },
 
         // {
@@ -94,15 +117,15 @@ function App() {
           children: [
             {
               index: true,
-              // element: <UserProfile />,
+              element: <UserProfile />,
             },
             {
               path: "change-password",
               // element: <ChangePassword />,
             },
             {
-              path: "update-logo",
-              // element: <UpdateLogo />,
+              path: "update-avatar",
+              element: <UpdateAvatar />,
             },
           ],
         },
@@ -114,15 +137,19 @@ function App() {
           children: [
             {
               index: true,
-              // element: <MangeCategories />,
+              element: <ManageCategory />,
+            },
+            {
+              path: "category",
+              element: <ManageCategory />,
             },
             {
               path: "manage-users",
-              // element: <ManageUser />,
+              element: <ManageUser />,
             },
             {
               path: "brand",
-              // element: <ManageBrand />,
+              element: <ManageBrand />,
             },
             {
               path: "create-product",
@@ -138,7 +165,7 @@ function App() {
             },
             {
               path: "manage-orders",
-              // element: <ManageOrder />,
+              element: <ManageOrder />,
             },
             {
               path: "update-logo",

@@ -21,14 +21,19 @@ export type UserFormType = z.infer<typeof userSchema>
 type Role = 'User' | 'Admin'
 
 export interface User {
-  _id: string
-  roles: Role[]
+  _id?: string
+  id?: string // From Java backend
+  roles?: Role[]
+  userRoles?: any[] // From Java backend
   email: string
   name?: string
-  date_of_birth?: string // ISO 8610
+  userName?: string // From Java backend
+  date_of_birth?: string 
+  dateOfBirth?: string // From Java backend
   avatar?: string
   address?: string
   phone?: string
-  createdAt: string
-  updatedAt: string
+  isActive?: boolean // From Java backend
+  createdAt?: string
+  updatedAt?: string
 }

@@ -121,42 +121,35 @@ const ProductForm = ({
     try {
       setLoading(true);
 
-      let uploadedThumbnail = "";
+      let uploadedThumbnail = typeof formData.thumbnail === "string" ? formData.thumbnail : "";
       let uploadedImages: string[] = [];
 
       //upload file
-      if (formData.thumbnail.length > 0) {
-        if (formData.thumbnail instanceof FileList) {
-          const file = formData.thumbnail[0];
-          // console.log('formData.thumbnail', formData.thumbnail)
-          // console.log('file', file)
-          try {
-            const result = await uploadFileMutation.mutateAsync(file);
-            // console.log(result);
-            uploadedThumbnail = result?.data?.publicUrl;
-            // console.log('uploadedThumbnail', uploadedThumbnail)
-          } catch (error) {
-            console.log(error);
+      if (formData.thumbnail && formData.thumbnail instanceof FileList && formData.thumbnail.length > 0) {
+        const file = formData.thumbnail[0];
+        try {
+          const result = await uploadFileMutation.mutateAsync(file);
+          if (result?.data?.publicUrl) {
+            uploadedThumbnail = result.data.publicUrl;
           }
+        } catch (error) {
+          console.log(error);
         }
       }
 
       //upload multiple file
-      if (formData.images && formData.images.length > 0) {
-        if (formData.images instanceof FileList) {
-          // console.log('formData.images', formData.images)
-          try {
-            const result = await uploadMutipleFilesMutation.mutateAsync(formData.images)
-            // console.log('results', result)
-            // urls = result.data.data.map((item: FileResponse) => item.publicUrl)
-            uploadedImages = result?.data?.map((item: FileResponse) => item.publicUrl);
-            // console.log('uploadedImages', uploadedImages)
-          } catch (error) {
-            console.log(error);
+      if (formData.images && formData.images instanceof FileList && formData.images.length > 0) {
+        try {
+          const result = await uploadMutipleFilesMutation.mutateAsync(formData.images);
+          if (result?.data) {
+            uploadedImages = result.data.map((item: FileResponse) => item.publicUrl);
           }
-
+        } catch (error) {
+          console.log(error);
         }
       }
+
+      const allImages = [...(images || []), ...uploadedImages];
 
       const body: BodyCreateProduct = {
         productName: formData.productName,
@@ -164,8 +157,8 @@ const ProductForm = ({
         price: formData.price,
         categoryId: formData.categoryId,
         brandId: formData.brandId,
-        thumbnail: uploadedThumbnail,     // đã upload xong
-        images: [...(images || []), ...uploadedImages], // merge với existing images nếu có
+        thumbnail: uploadedThumbnail,     
+        productImages: allImages.filter(Boolean).map((url) => ({ imageUrl: url })), 
       };
 
       // Call API
@@ -257,6 +250,36 @@ const ProductForm = ({
           />
         </div>
 
+        {/* --- Image Previews --- */}
+        <div className="flex flex-col gap-4">
+          {(form.watch("thumbnail") instanceof FileList && (form.watch("thumbnail") as any).length > 0) && (
+            <div>
+              <p className="text-sm font-medium mb-2 opacity-70">Thumbnail Preview:</p>
+              <img
+                src={URL.createObjectURL((form.watch("thumbnail") as any)[0])}
+                alt="thumbnail-preview"
+                className="w-24 h-24 object-cover rounded-md border"
+              />
+            </div>
+          )}
+
+          {(form.watch("images") instanceof FileList && (form.watch("images") as any).length > 0) && (
+            <div>
+              <p className="text-sm font-medium mb-2 opacity-70">Images Preview:</p>
+              <div className="flex gap-2 flex-wrap">
+                {Array.from(form.watch("images") as any).map((file: any, i) => (
+                  <img
+                    key={i}
+                    src={URL.createObjectURL(file)}
+                    alt={`image-preview-${i}`}
+                    className="w-24 h-24 object-cover rounded-md border"
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+        {/* ---------------------- */}
 
         <div className="flex items-center gap-x-2">
           {/* <RenderFormSelect

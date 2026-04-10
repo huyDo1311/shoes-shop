@@ -4,7 +4,7 @@ import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen";
 import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
 
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
-// import "react-photo-album/rows.css";
+import "yet-another-react-lightbox/styles.css";
 import { ScrollArea, ScrollBar } from "../ui/scroll-area";
 type ProductPhotosAlbumProps = {
   productImages: string[];
@@ -17,8 +17,6 @@ const ProductPhotosAlbum = ({ productImages }: ProductPhotosAlbumProps) => {
 
   const photoUrls = productImages.map((src) => ({
     src,
-    width: 4500,
-    height: 5000,
   }));
 
   return (

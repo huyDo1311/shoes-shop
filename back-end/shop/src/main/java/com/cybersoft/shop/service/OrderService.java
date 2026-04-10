@@ -21,4 +21,5 @@ public interface OrderService {
     OrderResponse cancel(int id, OrderCancelRequest request);
     OrderResponse VNPStatusUpdate(VNPStatusUpdateRequest request);
     OrderResponse MomoStatusUpdate(MomoStatusUpdateRequest request);
+    java.util.List<OrderResponse> getAllOrders();
 }

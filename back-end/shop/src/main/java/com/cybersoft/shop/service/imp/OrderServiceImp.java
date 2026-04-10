@@ -382,4 +382,9 @@ public class OrderServiceImp implements OrderService {
         return toRes(orderRepository.save(order));
     }
 
+    @Override
+    public List<OrderResponse> getAllOrders() {
+        return orderRepository.findAll().stream().map(this::toRes).collect(Collectors.toList());
+    }
+
 }

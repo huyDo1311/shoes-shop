@@ -34,14 +34,16 @@ const Product = () => {
 
   const paramsValues: Record<string, any> = {};
   for (const [key, value] of searchParams.entries()) {
-    if (paramsValues[key]) {
-      paramsValues[key] = Array.isArray(paramsValues[key])
-        ? [...paramsValues[key], value]
-        : [paramsValues[key], value];
-    } else if (key === "size") {
-      paramsValues[key] = [value];
+    if (key === "size" || key === "color") {
+      paramsValues[key] = paramsValues[key] ? [...paramsValues[key], value] : [value];
     } else {
-      paramsValues[key] = value;
+      if (paramsValues[key]) {
+        paramsValues[key] = Array.isArray(paramsValues[key])
+          ? [...paramsValues[key], value]
+          : [paramsValues[key], value];
+      } else {
+        paramsValues[key] = value;
+      }
     }
   }
 
@@ -68,7 +70,7 @@ const Product = () => {
     isError,
   } = useInfiniteQuery<ProductListType>({
     queryKey: ["products", paramsValues],
-    initialPageParam: 1,
+    initialPageParam: 0,
     queryFn: async ({ pageParam }) => {
       const res = await productApi.getProducts({
         ...paramsValues,
@@ -78,9 +80,10 @@ const Product = () => {
       return res.data.data;
     },
     getNextPageParam: (lastPage, allPages) => {
-      const totalPages = Math.ceil(lastPage.pagination.page_size / lastPage.pagination.limit);
-      const nextPage = allPages.length + 1;
-      return nextPage <= totalPages ? nextPage : undefined;
+      // Backend returns totalPages mapped to the `page_size` field
+      const totalPages = lastPage.pagination.page_size;
+      const nextPage = allPages.length;
+      return nextPage < totalPages ? nextPage : undefined;
     },
   });
 
@@ -142,6 +145,7 @@ const Product = () => {
               >
                 {sortTypes.map((sortType) => (
                   <ToggleGroupItem
+                    key={sortType.id}
                     className="text-sm  text-slate-950 dark:text-white rounded-xl border border-sky-200
                       dark:data-[state=on]:bg-slate-400/50 data-[state=on]:bg-black/15 data-[state=on]:border-sky-400
                     "

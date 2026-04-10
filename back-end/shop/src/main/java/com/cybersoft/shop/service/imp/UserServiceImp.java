@@ -231,4 +231,14 @@ public class UserServiceImp implements UserService {
         userRepository.save(user);
         return UserResponse.toDTOUser(user);
     }
+
+    @Override
+    public java.util.List<UserResponse> getAllUsers() {
+        return userRepository.findAll().stream().map(UserResponse::toDTOUser).toList();
+    }
+
+    @Override
+    public void deleteUser(String id) {
+        userRepository.deleteById(id);
+    }
 }

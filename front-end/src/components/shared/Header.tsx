@@ -42,12 +42,18 @@ const Header = () => {
       >
         Home
       </Link>
-      <p className="text-base text-muted-foreground font-light hover:text-gray-900 dark:hover:text-gray-100">
+      <Link
+        to="/about"
+        className="text-base text-muted-foreground font-light hover:text-gray-900 dark:hover:text-gray-100"
+      >
         About
-      </p>
-      <p className="text-base text-muted-foreground font-light hover:text-gray-900 dark:hover:text-gray-100">
+      </Link>
+      <Link
+        to="/contact"
+        className="text-base text-muted-foreground font-light hover:text-gray-900 dark:hover:text-gray-100"
+      >
         Contact
-      </p>
+      </Link>
       <Link
         to="/product"
         className="text-base text-muted-foreground font-light hover:text-gray-900 dark:hover:text-gray-100"

@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { productDetailsAdvertisement } from "@/data";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import DOMPurify from "dompurify";
 import productApi from "@/apis/product.api";
@@ -36,32 +36,38 @@ const ProductDetails = () => {
     enabled: !!id,
   });
 
-  if (isLoading) return <div>Loading...</div>;
-  if (isError || !data) return <div>Product not found</div>;
-
   const product = data;
 
   // ✅ Lấy danh sách màu (unique)
-  const colors = [...new Set(product.variant.map((v: any) => v.color))];
+  const colors = useMemo(() => {
+    if (!product?.variant) return [];
+    return [...new Set(product.variant.map((v: any) => v.color))];
+  }, [product?.variant]);
 
   // ✅ Lọc size theo màu được chọn
-  const sizes = selectedColor
-    ? [
+  const sizes = useMemo(() => {
+    if (!selectedColor || !product?.variant) return [];
+    return [
       ...new Set(
         product.variant
           .filter((v: any) => v.color === selectedColor)
           .map((v: any) => v.size)
       ),
-    ]
-    : [];
+    ];
+  }, [selectedColor, product?.variant]);
 
   // ✅ Tìm tồn kho hiện tại khi chọn đủ màu và size
-  const currentStock =
-    selectedColor && selectedSize
-      ? product.variant.find(
-        (v: any) => v.color === selectedColor && v.size === selectedSize
-      )?.quantity
-      : 0;
+  const selectedVariant = useMemo(() => {
+    if (!selectedColor || !selectedSize || !product?.variant) return null;
+    return product.variant.find(
+      (v: any) => v.color === selectedColor && v.size === selectedSize
+    );
+  }, [selectedColor, selectedSize, product?.variant]);
+
+  const currentStock = selectedVariant?.quantity || 0;
+
+  if (isLoading) return <div>Loading...</div>;
+  if (isError || !product) return <div>Product not found</div>;
 
   // console.log(currentStock);
 
@@ -99,9 +105,13 @@ const ProductDetails = () => {
                 src={product.thumbnail}
                 loading="lazy"
                 alt={product.productName}
-                className="w-full aspect-auto object-cover rounded-sm"
+                className="w-full h-auto max-h-[600px] object-contain bg-slate-50 dark:bg-slate-900 rounded-sm border"
               />
-              <ProductPhotosAlbum productImages={product.productImages ?? []} />
+              <ProductPhotosAlbum 
+                productImages={
+                  product.productImages?.map((img: any) => (img.imageUrl || img.image_url || img) as string) ?? []
+                } 
+              />
             </div>
 
             {/* 📋 Thông tin sản phẩm */}
@@ -190,14 +200,7 @@ const ProductDetails = () => {
               {/* 🛒 Nút Add to Cart */}
               <AddToCart
                 quantity={selectedQuantity}
-                sku={
-                  selectedColor && selectedSize
-                    ? product.variant.find(
-                      (v: any) =>
-                        v.color === selectedColor && v.size === selectedSize
-                    )?.sku
-                    : null
-                }
+                sku={selectedVariant?.sku || null}
               />
 
               {/* 📣 Quảng cáo thêm */}

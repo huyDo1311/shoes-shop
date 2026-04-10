@@ -17,7 +17,7 @@ const UpdateProduct = () => {
     enabled: !!id,
   });
 
-  const [defaultValues, setDefaultValues] = React.useState<BodyCreateProduct | null>(null);
+  const [defaultValues, setDefaultValues] = React.useState<any | null>(null);
   const [images, setImages] = React.useState<string[]>([]);
 
   React.useEffect(() => {
@@ -25,7 +25,7 @@ const UpdateProduct = () => {
       const product = data.data.data;
 
       // Lấy ra danh sách URL từ mảng productImages
-      const imageUrls = product.productImages?.map((img: any) => img.image_url) || [];
+      const imageUrls = product.productImages?.map((img: any) => img.imageUrl || img.image_url) || [];
 
       setDefaultValues({
         productName: product.productName,
@@ -105,7 +105,7 @@ const UpdateProduct = () => {
                 {defaultValues?.thumbnail && (
                   <div
                     onClick={() =>
-                      setDefaultValues((prev) =>
+                      setDefaultValues((prev: any) =>
                         prev ? { ...prev, thumbnail: "" } : prev
                       )
                     }
