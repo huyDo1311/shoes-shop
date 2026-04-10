@@ -29,6 +29,10 @@ const SignIn = () => {
 
   const form = useForm<SignInType>({
     resolver: zodResolver(SignInSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
   });
 
   // const signInAccountMutation = useMutation({
@@ -48,8 +52,8 @@ const SignIn = () => {
       photoUrl: userProfile.avatar ?? "",
       name: userProfile.name ?? "Unknown",
       email: userProfile.email,
-      id: userProfile._id,
-      role: userProfile.roles[0] ?? "USER",
+      id: userProfile._id || userProfile.id || "",
+      role: userProfile.roles?.[0] || userProfile.userRoles?.[0]?.role?.roleName || "USER",
     });
 
     setAuth({

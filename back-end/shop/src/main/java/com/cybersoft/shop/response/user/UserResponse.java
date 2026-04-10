@@ -16,6 +16,8 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UserResponse {
+    private String id;
+    
     private String email;
 
     private String userName;
@@ -27,6 +29,8 @@ public class UserResponse {
     private String phone;
 
     private String avatar;
+
+    private Boolean isActive;
 
     private List<String> roles;
 
@@ -40,12 +44,14 @@ public class UserResponse {
                     .toList();
         }
         return UserResponse.builder()
+                .id(user.getId())
                 .userName(user.getUserName() == null ? "" : user.getUserName())
                 .email(user.getEmail() == null ? "" : user.getEmail())
                 .dateOfBirth(user.getDateOfBirth() == null ? "" : user.getDateOfBirth())
                 .address(user.getAddress() == null ? "": user.getAddress())
                 .phone(user.getPhone() == null ? "": user.getPhone())
                 .avatar(user.getAvatar() == null ? "" : user.getAvatar())
+                .isActive(user.getIsActive())
                 .roles(roleNames)
                 .build();
     }

@@ -22,4 +22,7 @@ public interface UserService {
 
     UserResponse getInfo(String email);
     UserResponse updateUser(UserUpdateRequest request, MultipartFile avatar);
+
+    java.util.List<UserResponse> getAllUsers();
+    void deleteUser(String id);
 }

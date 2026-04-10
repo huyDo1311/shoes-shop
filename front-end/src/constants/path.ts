@@ -5,6 +5,7 @@ const path = {
   changePassword: '/user/password',
   historyPurchase: '/user/purchase',
   login: '/login',
+  verifyEmail: '/verify-email',
   register: '/register',
   logout: '/logout',
   productDetail: ':nameId',

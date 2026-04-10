@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.crypto.SecretKey;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -109,6 +110,30 @@ public class UserController {
                         .status(HttpStatus.OK.value())
                         .message("Update user successfully")
                         .data(userResponse)
+                        .build()
+        );
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<ResponseObject> getAllUsers() {
+        List<UserResponse> users = userService.getAllUsers();
+        return ResponseEntity.ok(
+                ResponseObject.builder()
+                        .status(HttpStatus.OK.value())
+                        .message("Get all users successfully")
+                        .data(users)
+                        .build()
+        );
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ResponseObject> deleteUser(@PathVariable String id) {
+        userService.deleteUser(id);
+        return ResponseEntity.ok(
+                ResponseObject.builder()
+                        .status(HttpStatus.OK.value())
+                        .message("Delete user successfully")
+                        .data(null)
                         .build()
         );
     }

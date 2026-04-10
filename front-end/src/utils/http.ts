@@ -41,6 +41,17 @@ export class Http {
         'Content-Type': 'application/json',
         // 'expire-access-token': 60 * 60 * 24, // 1 ngày
         // 'expire-refresh-token': 60 * 60 * 24 * 160 // 160 ngày
+      },
+      paramsSerializer: (params) => {
+        const searchParams = new URLSearchParams()
+        for (const key in params) {
+          if (Array.isArray(params[key])) {
+            params[key].forEach((value: string) => searchParams.append(key, value))
+          } else if (params[key] !== undefined && params[key] !== null) {
+            searchParams.append(key, params[key])
+          }
+        }
+        return searchParams.toString()
       }
     })
     this.instance.interceptors.request.use(

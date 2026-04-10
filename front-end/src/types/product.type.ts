@@ -164,7 +164,7 @@ export interface BodyCreateProduct  {
     productName: string
     description: string
     thumbnail: string
-    images: string[]
+    productImages: { imageUrl: string }[]
     categoryId: string
     brandId: string
     colorId?: string

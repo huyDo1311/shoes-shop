@@ -80,7 +80,7 @@ const RenderFormSelect = <T extends FieldValues>({
                               </SelectItem>
                             ))
                           ) : (
-                            <SelectItem disabled value="">
+                            <SelectItem disabled value="no-options">
                               No options available
                             </SelectItem>
                           )}
@@ -96,7 +96,7 @@ const RenderFormSelect = <T extends FieldValues>({
                               </SelectItem>
                             ))
                           ) : (
-                            <SelectItem disabled value="">
+                            <SelectItem disabled value="no-options">
                               No options available
                             </SelectItem>
                           )}

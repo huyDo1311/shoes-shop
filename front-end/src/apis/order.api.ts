@@ -22,5 +22,7 @@ export const orderAPI = {
   }),
   updateItemQuantity: (body: { email: string; sku: string; quantity: number }) =>
     http.put<SuccessResponse<Cart>>(`${URL_ORDER}/${URL_CART}/items`, body),
-  checkOut: (body: { email: string }) => http.post<SuccessResponse<Cart>>(`${URL_ORDER}/checkout`, body)
+  checkOut: (body: { email: string }) => http.post<SuccessResponse<Cart>>(`${URL_ORDER}/checkout`, body),
+  getAllOrders: () => http.get<SuccessResponse<Cart[]>>(`${URL_ORDER}/all`),
+  updateOrderStatus: (id: number | string, status: string) => http.patch<SuccessResponse<Cart>>(`${URL_ORDER}/${id}/status`, { status })
 }

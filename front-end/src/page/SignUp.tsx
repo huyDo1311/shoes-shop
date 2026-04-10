@@ -20,6 +20,7 @@ import _omit from "lodash/omit";
 
 
 const SignUp = () => {
+  const navigate = useNavigate();
 
   const SignUpSchema = z.object({
     email: z
@@ -53,6 +54,7 @@ const SignUp = () => {
       const result = await signUpAccountMutation.mutateAsync(body, {
         onSuccess: data => {
           toast.success(data.data.message)
+          navigate(`/verify-email?email=${body.email}`);
         }
       }) 
     } catch (error) {
