@@ -105,7 +105,7 @@ const ProductDetails = () => {
                 src={product.thumbnail}
                 loading="lazy"
                 alt={product.productName}
-                className="w-full aspect-auto object-cover rounded-sm"
+                className="w-full h-auto max-h-[600px] object-contain bg-slate-50 dark:bg-slate-900 rounded-sm border"
               />
               <ProductPhotosAlbum 
                 productImages={

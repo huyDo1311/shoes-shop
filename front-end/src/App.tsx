@@ -22,7 +22,9 @@ import CreateProduct from '@/page/CreateProduct';
 import UpdateProduct from '@/page/UpdateProduct';
 import ProductVariant from '@/page/ProductVariant';
 import CreateProductVariantPage from '@/components/shared/CreateProductVariantPage';
-// import UserProfile from '@/page/UserProfile';
+import HistoryPurchase from '@/page/Order';
+import UserProfile from '@/page/UserProfile';
+import UpdateAvatar from '@/page/UpdateAvatar';
 
 
 function App() {
@@ -67,6 +69,10 @@ function App() {
           path: "/payment/payment-callback",
           element: <PaymentCallback />,
         },
+        {
+          path: "/orders",
+          element: <HistoryPurchase />,
+        },
 
         // {
         //   element: <CartLayout />,
@@ -101,15 +107,15 @@ function App() {
           children: [
             {
               index: true,
-              // element: <UserProfile />,
+              element: <UserProfile />,
             },
             {
               path: "change-password",
               // element: <ChangePassword />,
             },
             {
-              path: "update-logo",
-              // element: <UpdateLogo />,
+              path: "update-avatar",
+              element: <UpdateAvatar />,
             },
           ],
         },

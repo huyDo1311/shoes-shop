@@ -3,7 +3,7 @@ const path = {
   user: '/user',
   profile: '/user/profile',
   changePassword: '/user/password',
-  historyPurchase: '/user/purchase',
+  order: '/orders',
   login: '/login',
   verifyEmail: '/verify-email',
   register: '/register',
