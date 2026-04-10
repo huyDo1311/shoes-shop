@@ -25,6 +25,8 @@ import CreateProductVariantPage from '@/components/shared/CreateProductVariantPa
 import HistoryPurchase from '@/page/Order';
 import UserProfile from '@/page/UserProfile';
 import UpdateAvatar from '@/page/UpdateAvatar';
+import About from '@/page/About';
+import Contact from '@/page/Contact';
 
 
 function App() {
@@ -36,6 +38,14 @@ function App() {
         {
           index: true,
           element: <Home />
+        },
+        {
+          path: "/about",
+          element: <About />,
+        },
+        {
+          path: "/contact",
+          element: <Contact />,
         },
         {
           path: "/sign-in",
